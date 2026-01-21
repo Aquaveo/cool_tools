@@ -1,18 +1,13 @@
 # 1. Standard Python modules
-import os
-import re
-import subprocess
-import sys
-import tempfile
+import time
 
 # 2. Third party modules
 
 # 3. Aquaveo modules
 from xms.tool_core import Tool
-from xms.guipy.settings import SettingsManager
 
 # 4. Local modules
-from cool_tools.helpers.arguments import get_argument_value
+from xms.cool_tools.helpers.arguments import get_argument_value
 
 class PrintCoolMessageTool(Tool):
     """A tool that prints a cool message to the XMS log."""
@@ -20,7 +15,6 @@ class PrintCoolMessageTool(Tool):
     def __init__(self):
         """Constructor."""
         super().__init__(name="Print a Cool Message")
-        self.settings = SettingsManager()
 
     def initial_arguments(self):
         """Define initial arguments for the tool.
@@ -32,7 +26,7 @@ class PrintCoolMessageTool(Tool):
         args = [
             self.string_argument(
                 name="Cool Message",
-                description="The coolest message you can think of.",
+                description="The coolest message you can think of",
                 value="Hello, XMS. This is a cool message!",
             )
         ]
@@ -40,12 +34,16 @@ class PrintCoolMessageTool(Tool):
 
     def run(self, arguments):
         """Run the tool."""
-        self.logger.info(f"Lets see if your message is cool enough...")
+        self.logger.info("Let's see if your message is cool enough...")
         message = get_argument_value(arguments, "Cool Message")
+
+        # Pause for dramatic effect
+        time.sleep(2)
+
         if "cool" in message.lower():
             self.logger.info(f"Cool message received: {message}")
         else:
-            self.logger.warning(f"That message is not cool enough. It needs to be at least 20% cooler.")
+            self.fail(f"That message is not cool enough. It needs to be at least 20% cooler.")
 
 
 def main():

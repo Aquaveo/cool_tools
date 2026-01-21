@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<tools filetype="xmstools" version="1">
+    <tool name="Print a Cool Message"
+          category="Cool Tools"
+          description="Ask the user for a message and print it to the XMS log."
+          class_name="PrintCoolMessageTool"
+          module_name="xms.cool_tools.tools.print_cool_message_tool"
+          program_name="SMS"
+          uuid="74f11e64-ffe2-4840-aac6-64d4f4602b2d"
+    />
+</tools>

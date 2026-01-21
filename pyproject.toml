@@ -15,25 +15,25 @@ dependencies = [
 ]
 
 [project.entry-points."xms.dmi.aqmeta"]
-USER_TOOLS = "cool_tools"
+USER_TOOLS = "xms.cool_tools"
 
 [tool.setuptools]
 include-package-data = true
 
 [tool.setuptools.packages.find]
-include = ["cool_tools*"] 
+include = ["xms*"] 
 
 [tool.setuptools.package-data]
-    "cool_tools" = [
+    "xms.cool_tools" = [
         "aqmeta.toml",
         "*.xml"
         ]
 
 [tool.setuptools_scm]
-write_to = "cool_tools/__version__.py"
+write_to = "xms/cool_tools/__version__.py"
 
 [tool.setuptools.dynamic]
-version = {attr = "cool_tools.__version__.__version__"}
+version = {attr = "xms.cool_tools.__version__.__version__"}
 
 [tool.yapf]
 column_limit = 120
