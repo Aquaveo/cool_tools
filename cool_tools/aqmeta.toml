@@ -1,0 +1,6 @@
+[DMI]
+definitions = [
+  "cool_tools.xml" 
+  ]
+migrations = [
+  ]
